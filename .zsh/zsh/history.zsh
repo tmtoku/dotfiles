@@ -9,14 +9,17 @@ zshaddhistory() {
     local line=${1%%$'\n'}
     local cmd=${line%% *}
 
-    # Only those that satisfy all of the following conditions are added to the history
-    [[ ${#line} -ge 5
-       && ${cmd} != ls
+    [[ ${cmd} != ls
        && ${cmd} != ll
        && ${cmd} != la
        && ${cmd} != pwd
        && ${cmd} != cd
        && ${cmd} != exit
+       && ${cmd} != clear
+       && ${cmd} != history
+       && ${cmd} != jobs
+       && ${cmd} != bg
+       && ${cmd} != fg
     ]]
 }
 
