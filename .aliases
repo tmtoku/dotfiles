@@ -29,3 +29,5 @@ alias pmirror='sudo pacman-mirrors --continent && sudo pacman -Syyu'
 ## Arch User Repository
 alias yay='yay --aur'
 alias archupdate='yay -Syu && paccache -r && paccache -ruk0'
+
+alias spotify='flatpak run com.spotify.Client'
