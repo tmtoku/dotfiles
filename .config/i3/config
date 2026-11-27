@@ -182,9 +182,14 @@ font pango:Noto Sans 10
 # screen before suspend. Use loginctl lock-session to lock your screen.
 exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
 
-# NetworkManager is the most popular way to manage wireless networks on Linux,
-# and nm-applet is a desktop environment-independent system tray GUI for it.
-exec --no-startup-id nm-applet
+# Run autostart entries in /etc/xdg/autostart and ~/.config/autostart.
+exec --no-startup-id dex -a -e i3
+
+# Password dialog for admin actions.
+exec --no-startup-id /usr/lib/polkit-kde-authentication-agent-1
+
+# Notifications.
+exec --no-startup-id dunst
 
 
 #############################################################################################
@@ -279,32 +284,31 @@ workspace 8 output HDMI-A-0
 workspace 9 output eDP
 
 #############################################################################################
-### Plasma compatibility improvements
+### floating rules
 #############################################################################################
 
-# Plasma compatibility improvements
 for_window [window_role="pop-up"] floating enable
 for_window [window_role="task_dialog"] floating enable
-
-for_window [class="yakuake"] floating enable
 for_window [class="systemsettings"] floating enable
-for_window [class="plasmashell"] floating enable;
-for_window [class="Plasma"] floating enable; border none
-for_window [title="plasma-desktop"] floating enable; border none
-for_window [title="win7"] floating enable; border none
-for_window [class="krunner"] floating enable; border none
-for_window [class="Kmix"] floating enable; border none
-for_window [class="Klipper"] floating enable; border none
-for_window [class="Plasmoidviewer"] floating enable; border none
-for_window [class="(?i).*nextcloud.*"] floating disable
-for_window [class="plasmashell" window_type="notification"] border none, move right 700px, move down 450px
-no_focus [class="plasmashell" window_type="notification"]
+for_window [class="spectacle"] floating enable
 
-# Killing the existing window that covers everything
-for_window [title="Desktop @ QRect.*"] kill; floating enable; border none
 
-# using plasma's logout screen instead of i3's
-bindsym $mod+Shift+e exec --no-startup-id qdbus org.kde.ksmserver /KSMServer org.kde.KSMServerInterface.logout -1 -1 -1
+#############################################################################################
+### session menu
+#############################################################################################
+
+set $mode_system [l]ock  [e]xit  [s]uspend  [r]eboot  [p]oweroff
+mode "$mode_system" {
+        bindsym l exec --no-startup-id loginctl lock-session, mode "default"
+        bindsym e exec --no-startup-id i3-msg exit, mode "default"
+        bindsym s exec --no-startup-id systemctl suspend, mode "default"
+        bindsym r exec --no-startup-id systemctl reboot, mode "default"
+        bindsym p exec --no-startup-id systemctl poweroff, mode "default"
+
+        bindsym Return mode "default"
+        bindsym Escape mode "default"
+}
+bindsym $mod+Shift+e mode "$mode_system"
 
 
 # start rofi (a program launcher)

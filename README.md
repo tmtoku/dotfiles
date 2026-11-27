@@ -1,4 +1,4 @@
-# Manjaro Linux (KDE Plasma + i3)
+# Manjaro Linux (i3)
 
 ## Details
 - **OS**: Manjaro Linux (KDE Plasma)

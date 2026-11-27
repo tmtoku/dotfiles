@@ -16,24 +16,6 @@ EndSection
 ' | sudo tee -a /etc/X11/xorg.conf.d/20-amdgpu.conf
 ###################
 
-# For KDE and i3wm #####
-mkdir -p ${HOME}/.config/systemd/user
-echo '
-[Unit]
-Description=Launch Plasma with i3
-Before=plasma-workspace.target
-
-[Service]
-ExecStart=/usr/bin/i3
-Restart=on-failure
-
-[Install]
-WantedBy=plasma-workspace.target
-' | sudo tee ${HOME}/.config/systemd/user/plasma-i3.service
-systemctl mask plasma-kwin_x11.service --user
-systemctl enable plasma-i3 --user
-###################
-
 # Adjust the clock
 sudo timedatectl set-ntp true
 sudo hwclock -D --systohc --localtime

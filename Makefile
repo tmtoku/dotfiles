@@ -1,5 +1,5 @@
 minimal: yay ssh dropbox
-basic: zsh fonts fcitx vim nvim tmux ghostty i3wm plasma rofi picom init
+basic: zsh fonts fcitx vim nvim tmux ghostty i3wm desktop rofi picom init
 development: devtools python rust latex docker
 optional: tools tlp thunderbird urxvt termite
 
@@ -83,8 +83,10 @@ i3wm:
 	ln -vsf ${PWD}/.config/i3 ${HOME}/.config/i3
 	ln -vsf ${PWD}/.config/i3status ${HOME}/.config/i3status
 
-plasma:
-	sudo pacman -S --noconfirm plasma-x11-session
+desktop:
+	sudo pacman -S --noconfirm\
+		dex dunst network-manager-applet polkit-kde-agent brightnessctl playerctl spectacle\
+		i3lock xss-lock plasma-integration
 
 rofi:
 	sudo pacman -S --noconfirm rofi
