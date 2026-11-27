@@ -217,10 +217,28 @@ bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT
 bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle && $refresh_i3status
 bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle && $refresh_i3status
 
+# Media keys
+bindsym XF86AudioPlay exec --no-startup-id playerctl play-pause
+bindsym XF86AudioNext exec --no-startup-id playerctl next
+bindsym XF86AudioPrev exec --no-startup-id playerctl previous
+
+
+#############################################################################################
+### brightness / screenshot
+#############################################################################################
+
+bindsym XF86MonBrightnessUp exec --no-startup-id brightnessctl set 5%+
+bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl set 5%-
+
+# Screenshot shortcut
+bindsym Print exec --no-startup-id spectacle
+bindsym Shift+Print exec --no-startup-id spectacle -r
+
 
 #############################################################################################
 ### border control
 #############################################################################################
+
 # Hide borders
 hide_edge_borders none
 #hide_edge_borders both
