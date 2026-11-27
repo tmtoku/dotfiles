@@ -5,7 +5,7 @@ local function enable_format_on_save(args)
     if not vim.g.format_on_save then return end
 
     local client = vim.lsp.get_client_by_id(args.data.client_id)
-    if (not client) or (not client.supports_method("textDocument/formatting")) then
+    if (not client) or (not client:supports_method("textDocument/formatting")) then
         return
     end
 
