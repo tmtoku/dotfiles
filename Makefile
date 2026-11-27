@@ -79,7 +79,7 @@ fcitx:
 	ln -vsf ${PWD}/.config/fcitx5/config ${HOME}/.config/fcitx5/config
 
 i3wm:
-	sudo pacman -S --noconfirm i3-gaps i3status feh jq
+	sudo pacman -S --noconfirm i3-wm i3status feh jq
 	ln -vsf ${PWD}/.config/i3 ${HOME}/.config/i3
 	ln -vsf ${PWD}/.config/i3status ${HOME}/.config/i3status
 
