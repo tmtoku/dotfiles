@@ -1,0 +1,188 @@
+# Docs: https://gitlab.com/o9000/tint2/-/blob/master/doc/tint2.md
+
+#-------------------------------------
+# Backgrounds
+# 1: Panel
+rounded = 0
+border_width = 1
+border_sides = T
+background_color = #222D31 100
+border_color = #354247 100
+background_color_hover = #222D31 100
+border_color_hover = #354247 100
+background_color_pressed = #222D31 100
+border_color_pressed = #354247 100
+
+# 2: Task / button
+rounded = 3
+border_width = 0
+border_sides = TBLR
+background_color = #222D31 0
+border_color = #222D31 0
+background_color_hover = #F9FAF9 10
+border_color_hover = #222D31 0
+background_color_pressed = #F9FAF9 18
+border_color_pressed = #222D31 0
+
+# 3: Active task (accent line at the bottom)
+rounded = 0
+border_width = 2
+border_sides = B
+background_color = #F9FAF9 10
+border_color = #16a085 100
+background_color_hover = #F9FAF9 16
+border_color_hover = #16a085 100
+background_color_pressed = #F9FAF9 22
+border_color_pressed = #16a085 100
+
+# 4: Urgent task
+rounded = 0
+border_width = 2
+border_sides = B
+background_color = #E5201D 25
+border_color = #E5201D 100
+background_color_hover = #E5201D 35
+border_color_hover = #E5201D 100
+background_color_pressed = #E5201D 45
+border_color_pressed = #E5201D 100
+
+# 5: Tooltip
+rounded = 3
+border_width = 1
+border_sides = TBLR
+background_color = #2C3A3F 100
+border_color = #454947 100
+background_color_hover = #2C3A3F 100
+border_color_hover = #454947 100
+background_color_pressed = #2C3A3F 100
+border_color_pressed = #454947 100
+
+#-------------------------------------
+# Panel
+#   P: app menu, T: taskbar, E: CPU/memory, B: battery, S: system tray, C: clock
+panel_items = PTEBSC
+panel_size = 100% 40
+panel_margin = 0 0
+panel_padding = 4 2 6
+panel_background_id = 1
+wm_menu = 0
+panel_dock = 0
+panel_position = bottom center horizontal
+panel_layer = top
+panel_monitor = all
+panel_shrink = 0
+autohide = 0
+strut_policy = follow_size
+panel_window_name = tint2
+disable_transparency = 1
+mouse_effects = 1
+font_shadow = 0
+mouse_hover_icon_asb = 100 0 10
+mouse_pressed_icon_asb = 100 0 0
+
+#-------------------------------------
+# App menu button (opens rofi)
+button = new
+button_icon = start-here-kde
+button_tooltip = Applications
+button_lclick_command = rofi -show drun
+button_padding = 6 0
+button_background_id = 2
+button_max_icon_size = 28
+
+#-------------------------------------
+# Taskbar (windows on the current workspace and monitor)
+taskbar_mode = single_desktop
+taskbar_hide_if_empty = 0
+taskbar_padding = 4 0 2
+taskbar_background_id = 0
+taskbar_active_background_id = 0
+taskbar_name = 0
+taskbar_hide_inactive_tasks = 0
+taskbar_hide_different_monitor = 1
+taskbar_hide_different_desktop = 0
+taskbar_always_show_all_desktop_tasks = 0
+taskbar_distribute_size = 0
+taskbar_sort_order = none
+task_align = left
+
+#-------------------------------------
+# Task
+task_text = 0
+task_icon = 1
+task_centered = 1
+urgent_nb_of_blink = 8
+task_maximum_size = 48 40
+task_padding = 10 4 0
+task_tooltip = 1
+task_icon_asb = 100 0 0
+task_iconified_icon_asb = 60 0 0
+task_background_id = 2
+task_active_background_id = 3
+task_urgent_background_id = 4
+task_iconified_background_id = 2
+mouse_left = toggle_iconify
+mouse_middle = close
+mouse_right = none
+mouse_scroll_up = none
+mouse_scroll_down = none
+
+#-------------------------------------
+# System tray (nm-applet, pasystray, fcitx5, Dropbox, ...)
+systray_padding = 8 0 8
+systray_background_id = 0
+systray_sort = ascending
+systray_icon_size = 24
+systray_icon_asb = 100 0 0
+systray_monitor = primary
+
+#-------------------------------------
+# Icon theme for the menu button
+launcher_icon_theme = breeze-dark
+launcher_icon_theme_override = 1
+
+#-------------------------------------
+# CPU / memory usage. Click: system monitor
+execp = new
+execp_command = ~/.config/tint2/sysinfo.sh
+execp_interval = 5
+execp_markup = 0
+execp_font = Fantasque Sans Mono 16
+execp_font_color = #F9FAF9 100
+execp_padding = 10 0
+execp_background_id = 2
+execp_centered = 1
+execp_lclick_command = plasma-systemmonitor
+
+#-------------------------------------
+# Clock (built-in: redraws only when the minute changes). Click: calendar
+# English weekday: tint2 is started with LC_TIME=C in the i3 config
+time1_format = %Y-%m-%d %a %H:%M
+time2_format =
+time1_font = Fantasque Sans Mono 16
+clock_font_color = #F9FAF9 100
+clock_padding = 10 0
+clock_background_id = 2
+clock_lclick_command = gsimplecal
+
+#-------------------------------------
+# Battery
+battery_tooltip = 1
+battery_low_status = 10
+battery_low_cmd = notify-send -u critical 'Battery low'
+bat1_font = Fantasque Sans Mono 16
+battery_font_color = #F9FAF9 100
+bat1_format =  %p
+bat2_format =
+battery_padding = 10 0
+battery_background_id = 2
+battery_hide = 101
+
+#-------------------------------------
+# Tooltip
+tooltip_show_timeout = 0.5
+tooltip_hide_timeout = 0.1
+tooltip_padding = 6 4
+tooltip_background_id = 5
+tooltip_font_color = #F9FAF9 100
+tooltip_font = Fantasque Sans Mono 14

@@ -79,14 +79,14 @@ fcitx:
 	ln -vsf ${PWD}/.config/fcitx5/config ${HOME}/.config/fcitx5/config
 
 i3wm:
-	sudo pacman -S --noconfirm i3-wm i3status feh jq
+	sudo pacman -S --noconfirm i3-wm feh jq
 	ln -vsf ${PWD}/.config/i3 ${HOME}/.config/i3
-	ln -vsf ${PWD}/.config/i3status ${HOME}/.config/i3status
 
 desktop:
 	sudo pacman -S --noconfirm\
 		dex dunst network-manager-applet polkit-kde-agent brightnessctl playerctl spectacle\
-		i3lock xss-lock plasma-integration
+		i3lock xss-lock plasma-integration tint2 pasystray gsimplecal
+	ln -vsfn ${PWD}/.config/tint2 ${HOME}/.config/tint2
 
 rofi:
 	sudo pacman -S --noconfirm rofi
