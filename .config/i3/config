@@ -318,19 +318,7 @@ for_window [class="spectacle"] floating enable
 ### session menu
 #############################################################################################
 
-set $mode_system [l]ock  [e]xit  [s]uspend  [r]eboot  [p]oweroff
-mode "$mode_system" {
-        bindsym l exec --no-startup-id loginctl lock-session, mode "default"
-        bindsym e exec --no-startup-id i3-msg exit, mode "default"
-        bindsym s exec --no-startup-id systemctl suspend, mode "default"
-        bindsym r exec --no-startup-id systemctl reboot, mode "default"
-        bindsym p exec --no-startup-id systemctl poweroff, mode "default"
-
-        bindsym Return mode "default"
-        bindsym Escape mode "default"
-}
-bindsym $mod+Shift+e mode "$mode_system"
-
+bindsym $mod+Shift+e exec --no-startup-id ${HOME}/.config/i3/session-menu.sh
 
 # start rofi (a program launcher)
 bindsym $mod+d exec --no-startup-id rofi -show drun
