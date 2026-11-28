@@ -13,7 +13,7 @@ local servers = {
     },
 
     clangd = {
-        cmd = { "clangd" },
+        cmd = { "clangd", "--function-arg-placeholders=0" },
         filetypes = { "c", "cpp", "cuda", "objc", "objcpp" },
         root_markers = { ".clangd", "compile_commands.json", "CMakeLists.txt", ".git" },
     },

@@ -13,6 +13,28 @@ return {
             local cmp = require("cmp")
 
             cmp.setup({
+                completion = {
+                    get_trigger_characters = function(trigger_characters)
+                        local seen = {}
+                        for _, char in ipairs(trigger_characters) do
+                            seen[char] = true
+                        end
+
+                        for _, char in ipairs({ "(", "," }) do
+                            if not seen[char] then
+                                table.insert(trigger_characters, char)
+                            end
+                        end
+
+                        return trigger_characters
+                    end,
+                },
+
+                performance = {
+                    fetching_timeout = 200,
+                    max_view_entries = 80,
+                },
+
                 -- Expand snippet-style completion items with vim.snippet.
                 snippet = {
                     expand = function(args)
