@@ -193,7 +193,6 @@ exec --no-startup-id dunst
 
 # Task bar
 exec --no-startup-id env LC_TIME=C tint2
-exec --no-startup-id pasystray
 
 
 #############################################################################################
